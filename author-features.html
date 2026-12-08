@@ -15,6 +15,7 @@
     <a href='/promotion-policy'>Editorial Policy</a>
     <a href='/search'>Search</a>
     <a href='/faq-authors'>Author FAQ</a>
+    <a href='/genres'>Genres</a>
   </div>
   <div class="navbtns"><button class="nbtn" onclick="if(history.length>1){history.back()}else{location.href='book-promotions.html'}">&larr; Back</button><a class="nbtn" href="/">Home</a></div>
 </div>
@@ -32,12 +33,25 @@
 </div>
 <div class="grid" id="featureList" data-filterable>
 <!--FEATURES-START-->
+  <!-- Feature card: <div class="card" data-genre="Genre" data-date="YYYY-MM-DD" data-title="Title"> ... <div class="tag">Genre</div> ... </div> (the tag becomes a /author-features?genre= link automatically) -->
   <div class="card" id="features-empty"><span class="sponsored">Sponsored</span><h3 style="margin-top:.8em">Be our first featured author</h3><p style="font-size:.9em">Founding-author pricing starts at CA$7.</p><a class='btn btn-line' href='/promote'>Promote Your Book</a></div>
 <!--FEATURES-END-->
 </div>
 <div class="notice">Looking for honest, unpaid opinions? See our <a href='/book-reviews' style='color:#C9A84C'>independent Book Reviews</a>.</div>
 </main>
 <footer>Book Promotions by Verity Architecture &middot; <a href='/promotion-policy'>Editorial &amp; Sponsored Content Policy</a> &middot; <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a><br>&copy; <span id="yr"></span> Verity Architecture. Paid features are advertising and never guarantee reviews, rankings or sales.</footer>
+<script>
+/* Genre links: any plain genre tag on a card becomes a link to that genre's listing (see /genres). */
+(function(){
+  var base=location.pathname.indexOf('book-reviews')>-1?'/book-reviews':'/author-features';
+  [].forEach.call(document.querySelectorAll('.card[data-genre] div.tag'),function(t){
+    var g=(t.textContent||'').trim(); if(!g) return;
+    var a=document.createElement('a'); a.className='tag'; a.style.cssText=t.style.cssText+';display:block';
+    a.href=base+'?genre='+encodeURIComponent(g); a.textContent=g; a.title='More '+g;
+    t.parentNode.replaceChild(a,t);
+  });
+})();
+</script>
 <script>
 /* Genre filter + sort. Each real card needs: data-genre="Personal Finance" data-date="YYYY-MM-DD" data-title="Book Title" */
 (function(){
@@ -61,4 +75,5 @@
 })();
 </script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/nav.js" defer></script>
 </body></html>

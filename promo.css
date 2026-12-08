@@ -49,4 +49,6 @@ textarea{min-height:110px}
 .msg{margin-top:1.2em;text-align:center;font-family:Arial,sans-serif;font-size:.88em}
 footer{position:relative;z-index:1;background:#1A1828;border-top:1px solid rgba(201,168,76,.2);padding:2em 1.4em;text-align:center;font-family:Arial,sans-serif;font-size:.74em;color:#777}
 footer a{color:#C9A84C;text-decoration:none}
+a.tag{text-decoration:none}
+a.tag:hover{text-decoration:underline}
 @media(max-width:680px){.tabs{display:none}}

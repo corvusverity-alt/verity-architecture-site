@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse by Genre — Book Promotions by Verity Architecture</title>
+<meta name="description" content="Browse independent book reviews and clearly labelled sponsored author features by genre.">
+<link rel="canonical" href="https://verityarchitect.com/genres.html">
+<link rel="stylesheet" href="promo.css"></head><body>
+<div class="topbar">
+  <a href="/"><img src="Verity Architecture Company logos/VerityArchitecture_Logo.svg" alt="Verity Architecture"></a>
+  <div class="tabs">
+    <a href='/book-promotions'>Book Promotions</a>
+    <a href='/book-reviews'>Book Reviews</a>
+    <a href='/author-features'>Author Features</a>
+    <a href='/promote'>Promote Your Book</a>
+    <a href='/submit-book'>Submit a Book</a>
+    <a href='/promotion-policy'>Editorial Policy</a>
+    <a href='/search'>Search</a>
+    <a href='/faq-authors'>Author FAQ</a>
+    <a class='on' href='/genres'>Genres</a>
+  </div>
+  <div class="navbtns"><button class="nbtn" onclick="if(history.length>1){history.back()}else{location.href='book-promotions.html'}">&larr; Back</button><a class="nbtn" href="/">Home</a></div>
+</div>
+<main>
+<div class="label">Book Promotions &middot; Browse</div>
+<h1>Browse by Genre</h1>
+<div class="rule"></div>
+<p class="sub">Every genre on the site, with links to our independent reviews and, where we have them, sponsored author features. Reviews and sponsored features are always kept separate.</p>
+<style>
+.glist{list-style:none;max-width:680px;margin:0 auto}
+.glist li{display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap;padding:.9em .2em;border-bottom:1px solid rgba(201,168,76,.18)}
+.glist .gname{font-size:1.08em;color:#E8E0CC}
+.glist .gl{display:flex;gap:1.2em;font-family:Arial,sans-serif;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
+.glist .gl a{color:#C9A84C;text-decoration:none}
+.glist .gl a:hover{text-decoration:underline}
+.glist .gl .sp{color:#d9a0a0}
+</style>
+<ul class="glist" id="genreList">
+<li data-g="Biography"><span class="gname">Biography</span> <span class="gl"><a href="/book-reviews?genre=Biography">1 review</a></span></li>
+<li data-g="Canadian Politics"><span class="gname">Canadian Politics</span> <span class="gl"><a href="/book-reviews?genre=Canadian%20Politics">3 reviews</a></span></li>
+<li data-g="Current Affairs"><span class="gname">Current Affairs</span> <span class="gl"><a href="/book-reviews?genre=Current%20Affairs">1 review</a></span></li>
+<li data-g="Fiction"><span class="gname">Fiction</span> <span class="gl"><a href="/book-reviews?genre=Fiction">4 reviews</a></span></li>
+<li data-g="History"><span class="gname">History</span> <span class="gl"><a href="/book-reviews?genre=History">3 reviews</a></span></li>
+<li data-g="Investing"><span class="gname">Investing</span> <span class="gl"><a href="/book-reviews?genre=Investing">6 reviews</a></span></li>
+<li data-g="Personal Finance"><span class="gname">Personal Finance</span> <span class="gl"><a href="/book-reviews?genre=Personal%20Finance">6 reviews</a></span></li>
+<li data-g="Religion &amp; Philosophy"><span class="gname">Religion &amp; Philosophy</span> <span class="gl"><a href="/book-reviews?genre=Religion%20%26%20Philosophy">1 review</a></span></li>
+<li data-g="Self-Help"><span class="gname">Self-Help</span> <span class="gl"><a href="/book-reviews?genre=Self-Help">1 review</a></span></li>
+</ul>
+<p id="genreEmpty" style="display:none;text-align:center">No genres yet &mdash; check back soon.</p>
+<h2 style="text-align:center;margin-top:2.2em">Reading lists</h2>
+<div class="rule"></div>
+<div class="grid" style="max-width:680px;margin:0 auto">
+  <div class="card"><div class="tag">Reading list</div><h3 style="margin-top:.5em">Best Personal Finance &amp; Investing Books</h3><p style="font-size:.9em">Our editorial picks from our own reviews, with any sponsored features shown separately and labelled.</p><a class="btn btn-line" href="/best-personal-finance-books">View the list</a></div>
+</div>
+<div class="notice">Sponsored author features are paid promotion and are labelled &ldquo;Sponsored&rdquo;. Our book reviews are independent and unpaid. <a href='/promotion-policy' style='color:#C9A84C'>Our policy</a>.</div>
+</main>
+<footer>Book Promotions by Verity Architecture &middot; <a href='/promotion-policy'>Editorial &amp; Sponsored Content Policy</a> &middot; <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a><br>&copy; <span id="yr"></span> Verity Architecture. Paid features are advertising and never guarantee reviews, rankings or sales.</footer>
+<script>
+/* Refresh the list from the live Book Reviews and Author Features pages, so new genres appear automatically. */
+(function(){
+  if(!window.fetch||!window.DOMParser) return;
+  function grab(u){ return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}); }
+  Promise.all([grab('/book-reviews'),grab('/author-features')]).then(function(res){
+    if(!res[0]&&!res[1]) return;
+    var count={};
+    res.forEach(function(h,i){ if(!h) return; var d=new DOMParser().parseFromString(h,'text/html');
+      [].forEach.call(d.querySelectorAll('.grid[data-filterable] .card[data-genre]'),function(c){ c.getAttribute('data-genre').split(',').forEach(function(g){ g=g.trim(); if(!g) return; count[g]=count[g]||[0,0]; count[g][i]++; }); }); });
+    var names=Object.keys(count).sort(), ul=document.getElementById('genreList');
+    if(!names.length){ if(res[0]&&res[1]){ ul.innerHTML=''; document.getElementById('genreEmpty').style.display=''; } return; }
+    ul.innerHTML='';
+    names.forEach(function(g){ var li=document.createElement('li'), n=document.createElement('span'), l=document.createElement('span'); n.className='gname'; n.textContent=g; l.className='gl';
+      if(count[g][0]){ var a=document.createElement('a'); a.href='/book-reviews?genre='+encodeURIComponent(g); a.textContent=count[g][0]+(count[g][0]===1?' review':' reviews'); l.appendChild(a); }
+      if(count[g][1]){ var b=document.createElement('a'); b.className='sp'; b.href='/author-features?genre='+encodeURIComponent(g); b.textContent=count[g][1]+(count[g][1]===1?' sponsored feature':' sponsored features'); l.appendChild(b); }
+      li.appendChild(n); li.appendChild(l); ul.appendChild(li); });
+  });
+})();
+</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/nav.js" defer></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Personal Finance &amp; Investing Books — Verity Architecture</title>
+<meta name="description" content="Our editorial picks of personal finance and investing books from our independent reviews, with any sponsored features shown separately and clearly labelled.">
+<link rel="canonical" href="https://verityarchitect.com/best-personal-finance-books.html">
+<link rel="stylesheet" href="promo.css"><style>
+.stars{color:#C9A84C;letter-spacing:.08em;font-size:1.05em}.stars .off{color:rgba(201,168,76,.25)}
+.card .author{font-size:.85em;color:#aaa;font-style:italic;margin-bottom:.5em}
+.card .teaser{font-size:.88em;flex:1}
+.card .editorial,.card .sponsored{align-self:flex-start}
+.cover-sm{display:block;margin:1em auto 0;width:120px}.cover-sm img{width:120px;height:180px;object-fit:cover;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:block}
+</style></head><body>
+<div class="topbar">
+  <a href="/"><img src="Verity Architecture Company logos/VerityArchitecture_Logo.svg" alt="Verity Architecture"></a>
+  <div class="tabs">
+    <a href='/book-promotions'>Book Promotions</a>
+    <a href='/book-reviews'>Book Reviews</a>
+    <a href='/author-features'>Author Features</a>
+    <a href='/promote'>Promote Your Book</a>
+    <a href='/submit-book'>Submit a Book</a>
+    <a href='/promotion-policy'>Editorial Policy</a>
+    <a href='/search'>Search</a>
+    <a href='/faq-authors'>Author FAQ</a>
+    <a href='/genres'>Genres</a>
+  </div>
+  <div class="navbtns"><button class="nbtn" onclick="if(history.length>1){history.back()}else{location.href='book-promotions.html'}">&larr; Back</button><a class="nbtn" href="/">Home</a></div>
+</div>
+<main data-genres="Personal Finance,Investing">
+<div class="label">Reading List &middot; Personal Finance &amp; Investing</div>
+<h1>Best Personal Finance &amp; Investing Books</h1>
+<div class="rule"></div>
+<p class="sub">Two separate lists. Our editorial picks come only from books we have independently reviewed. Sponsored features are paid promotion and are labelled as such.</p>
+<section id="picksSec">
+  <div style="text-align:center;margin-bottom:.6em"><span class="editorial">Editorial</span></div>
+  <h2 style="text-align:center;margin-top:.2em">Our editorial picks</h2>
+  <p style="text-align:center;font-size:.9em">Personal finance and investing books that earned 4 or 5 stars in our own <a href="/book-reviews" style="color:#C9A84C">Book Reviews</a>. Nobody paid to be on this list.</p>
+  <div class="grid" id="picksGrid"><p id="picksLoading" style="grid-column:1/-1;text-align:center;font-style:italic;color:#aaa">Loading our picks&hellip;</p></div>
+</section>
+<section id="sponsSec" style="display:none">
+  <div class="rule" style="margin-top:3em"></div>
+  <div style="text-align:center;margin-bottom:.6em"><span class="sponsored">Sponsored</span></div>
+  <h2 style="text-align:center;margin-top:.2em">Sponsored features</h2>
+  <p style="text-align:center;font-size:.9em">Paid promotions from independent authors in these genres, written from the author's materials. These are advertising, not reviews or recommendations.</p>
+  <div class="grid" id="sponsGrid"></div>
+</section>
+<div class="notice">Our editorial picks and our sponsored features are kept apart. Paying for a feature never puts a book on our picks list. <a href='/promotion-policy' style='color:#C9A84C'>Editorial &amp; Sponsored Content Policy</a> &middot; <a href='/genres' style='color:#C9A84C'>Browse all genres</a></div>
+</main>
+<footer>Book Promotions by Verity Architecture &middot; <a href='/promotion-policy'>Editorial &amp; Sponsored Content Policy</a> &middot; <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a><br>&copy; <span id="yr"></span> Verity Architecture. Paid features are advertising and never guarantee reviews, rankings or sales.</footer>
+<script>
+/* Auto-fills both lists from the live pages by data-genre. Editorial picks = cards on /book-reviews in these genres rated 4+ stars. Sponsored = cards on /author-features in these genres. Each section hides when empty. */
+(function(){
+  var want=document.querySelector('main').getAttribute('data-genres').split(',').map(function(g){return g.trim()});
+  function inGenre(c){ return c.getAttribute('data-genre').split(',').some(function(g){ return want.indexOf(g.trim())>-1; }); }
+  function stars(c){ var s=c.querySelector('.stars'); var m=s&&/([0-5])\s+out of 5/.exec(s.getAttribute('aria-label')||''); return m?+m[1]:0; }
+  function grab(u){ return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}); }
+  function cards(h){ if(!h) return []; var d=new DOMParser().parseFromString(h,'text/html'); return [].slice.call(d.querySelectorAll('.grid[data-filterable] .card[data-genre]')); }
+  function linkTag(c,base){ [].forEach.call(c.querySelectorAll('div.tag'),function(t){ var a=document.createElement('a'); a.className='tag'; a.style.cssText=t.style.cssText+';display:block'; a.href=base+'?genre='+encodeURIComponent(t.textContent.trim()); a.textContent=t.textContent.trim(); t.parentNode.replaceChild(a,t); }); }
+  Promise.all([grab('/book-reviews'),grab('/author-features')]).then(function(res){
+    var picks=cards(res[0]).filter(function(c){ return inGenre(c)&&stars(c)>=4; }).sort(function(a,b){ return stars(b)-stars(a) || (a.dataset.title||'').localeCompare(b.dataset.title||''); });
+    var pg=document.getElementById('picksGrid'); pg.innerHTML='';
+    if(picks.length){ picks.forEach(function(c){ c.removeAttribute('style'); linkTag(c,'/book-reviews'); pg.appendChild(document.importNode(c,true)); }); } else { document.getElementById('picksSec').style.display='none'; }
+    var sp=cards(res[1]).filter(inGenre), sg=document.getElementById('sponsGrid');
+    if(sp.length){ sp.sort(function(a,b){ return (b.dataset.date||'').localeCompare(a.dataset.date||''); }).forEach(function(c){ c.removeAttribute('style'); if(!c.querySelector('.sponsored')){ var l=document.createElement('span'); l.className='sponsored'; l.textContent='Sponsored'; c.insertBefore(l,c.firstChild); } linkTag(c,'/author-features'); sg.appendChild(document.importNode(c,true)); }); document.getElementById('sponsSec').style.display=''; }
+  });
+})();
+</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/nav.js" defer></script>
+</body></html>
