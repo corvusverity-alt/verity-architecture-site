@@ -12,7 +12,7 @@
 <meta property="og:title" content="Verity Architecture — Financial Architecture Books by Corvus Verity">
 <meta property="og:description" content="A series of financial architecture books for Canadians who are done being passengers in their own economy. Real strategies, real account data, tracked in the open.">
 <meta property="og:url" content="https://verityarchitect.com/">
-<meta property="og:image" content="https://verityarchitect.com/ft-cover-2026.jpg">
+<meta property="og:image" content="https://verityarchitect.com/ft-cover-2026.jpg?v=20261205">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@VerityArchitect">
 <meta name="twitter:creator" content="@VerityArchitect">
@@ -48,7 +48,8 @@ nav{
   display:flex;align-items:center;justify-content:space-between;
 }
 .nav-logo{height:38px;}
-.nav-links{display:flex;gap:2em;align-items:center;}
+.nav-links{display:flex;gap:1.5em;align-items:center;}
+.nav-links a{white-space:nowrap;}
 .nav-links a{
   font-family:Arial,sans-serif;font-size:.8em;letter-spacing:.1em;
   text-transform:uppercase;color:#aaa;text-decoration:none;
@@ -238,6 +239,33 @@ footer{
 .fa-note{text-align:center;font-family:Arial,sans-serif;font-size:.68em;letter-spacing:.06em;color:#7d7560;max-width:640px;margin:2.2em auto 0;line-height:1.6;}
 .fa-note a{color:#C9A84C;}
 
+/* ─── Mobile menu ─────────────────────────────────────────────────────────── */
+.nav-toggle{display:none;background:none;border:1px solid rgba(201,168,76,.55);border-radius:6px;
+  color:#C9A84C;font-family:Arial,sans-serif;font-size:.78em;letter-spacing:.12em;text-transform:uppercase;
+  padding:.55em .8em;cursor:pointer;align-items:center;gap:.55em;}
+.nav-toggle .bars{display:inline-block;width:18px;height:12px;position:relative;}
+.nav-toggle .bars span{position:absolute;left:0;right:0;height:2px;background:#C9A84C;border-radius:2px;transition:transform .2s,opacity .2s;}
+.nav-toggle .bars span:nth-child(1){top:0}.nav-toggle .bars span:nth-child(2){top:5px}.nav-toggle .bars span:nth-child(3){top:10px}
+.nav-open .nav-toggle .bars span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav-open .nav-toggle .bars span:nth-child(2){opacity:0}
+.nav-open .nav-toggle .bars span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;z-index:99;max-height:calc(100vh - 58px);overflow-y:auto;
+  background:rgba(22,20,38,.985);border-bottom:1px solid rgba(201,168,76,.35);box-shadow:0 14px 30px rgba(0,0,0,.5);padding:.4em 0 1.2em;}
+.nav-open .mobile-menu{display:block;}
+.mobile-menu .mm-head{font-family:Arial,sans-serif;font-size:.66em;letter-spacing:.22em;text-transform:uppercase;color:#C9A84C;
+  padding:1.1em 1.5em .4em;}
+.mobile-menu a{display:block;padding:.85em 1.5em;font-family:Arial,sans-serif;font-size:.95em;color:#e6e0d0;text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.05);}
+.mobile-menu a:active,.mobile-menu a:hover{background:rgba(201,168,76,.1);color:#C9A84C;}
+.mobile-menu a.mm-gold{color:#C9A84C;font-weight:bold;}
+.mobile-menu .mm-mail{font-size:.82em;color:#C9A84C;border:none;padding-top:1.1em;}
+@media(max-width:1480px){.nav-contact{display:none;}}
+@media(max-width:1240px){
+  .nav-links{display:none;}
+  .nav-contact{display:none;}
+  .nav-toggle{display:inline-flex;}
+}
+
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media(max-width:680px){
   nav{padding:.6em 1.2em;}
@@ -248,7 +276,7 @@ footer{
   .fa-card{width:100%;max-width:320px;}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://verityarchitect.com/#org","name":"Verity Architecture","url":"https://verityarchitect.com/","founder":{"@type":"Person","name":"Corvus Verity"},"logo":"https://verityarchitect.com/ft-cover-2026.jpg","sameAs":["https://x.com/VerityArchitect","https://www.tiktok.com/@corvus_verity"]},{"@type":"WebSite","@id":"https://verityarchitect.com/#website","url":"https://verityarchitect.com/","name":"Verity Architecture","publisher":{"@id":"https://verityarchitect.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://verityarchitect.com/#org","name":"Verity Architecture","url":"https://verityarchitect.com/","founder":{"@type":"Person","name":"Corvus Verity"},"logo":"https://verityarchitect.com/ft-cover-2026.jpg?v=20261205","sameAs":["https://x.com/VerityArchitect","https://www.tiktok.com/@corvus_verity"]},{"@type":"WebSite","@id":"https://verityarchitect.com/#website","url":"https://verityarchitect.com/","name":"Verity Architecture","publisher":{"@id":"https://verityarchitect.com/#org"}}]}</script>
 </head>
 <body>
 
@@ -262,13 +290,46 @@ footer{
     <a href="#about">About</a>
     <a href='/financially-trapped-hub'>Financially Trapped</a>
     <a href='/portfolio-architect'>Portfolio Architecture</a>
+    <a href='/book-reviews'>Book Reviews</a>
     <a href='/book-promotions'>Book Promotions</a>
+    <a href='/shop' style='color:#C9A84C;'>Shop</a>
     <a href='/search'>Search</a>
   </div>
   <div class="nav-contact">
     <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a>
   </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+    <span class="bars"><span></span><span></span><span></span></span>Menu
+  </button>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-head">Shop</div>
+  <a href="/shop" class="mm-gold">Storefront &mdash; All Products</a>
+  <a href="/shop#merch">Antique Gold Merch</a>
+  <a href="/paycheque-escape-kit">Paycheque Escape Kit</a>
+  <a href="/cart">Cart</a>
+  <div class="mm-head">Our Books</div>
+  <a href="/financially-trapped-hub">Financially Trapped</a>
+  <a href="/portfolio-architect">The Portfolio Architecture</a>
+  <a href="#books">All Books</a>
+  <div class="mm-head">Readers &amp; Authors</div>
+  <a href="/book-reviews">Book Reviews</a>
+  <a href="/book-promotions">Book Promotions</a>
+  <div class="mm-head">More</div>
+  <a href="#about">About</a>
+  <a href="/search">Search</a>
+  <a class="mm-mail" href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a>
+</div>
+<script>
+(function(){
+  var b=document.querySelector('.nav-toggle'),m=document.getElementById('mobileMenu'),body=document.body;
+  if(!b||!m)return;
+  function set(open){body.classList.toggle('nav-open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!body.classList.contains('nav-open'));});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
 
 <!-- ─── Hero ──────────────────────────────────────────────────────────────── -->
 <section class="hero">
@@ -301,7 +362,7 @@ footer{
               <div class="bk-lines"></div>
             </div>
           </div>
-          <div class="bk-cover" style="background-image:url('ft-cover-2026.jpg');"><div class="bk-spine-edge"></div></div>
+          <div class="bk-cover" style="background-image:url('ft-cover-2026.jpg?v=20261205');"><div class="bk-spine-edge"></div></div>
         </div>
       </div>
       </a>
@@ -418,7 +479,7 @@ footer{
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
-<script src="home-features.js"></script>
+<script src="home-features.js?v=20261205d"></script>
 <script>
 (function(){
   var grid=document.getElementById('faGrid'); if(!grid) return;

@@ -275,9 +275,9 @@ footer .f-brand{color:#7E6230 !important;}
   <a href="#library">Diagram Library</a>
   <a href="#books">Books &amp; Bundles</a>
   <a href="#collection">The Portfolios</a>
-  <a href="portfolio-architecture-reviews.html">Reviews</a>
-  <a href="financially-trapped-hub.html">Financially Trapped</a>
-  <a href="index.html" style="color:var(--brass-light);">Verity Architecture</a>
+  <a href='/portfolio-architecture-reviews'>Reviews</a>
+  <a href='/financially-trapped-hub'>Financially Trapped</a>
+  <a href='/' style='color:var(--brass-light);'>Verity Architecture</a>
 </nav>
 
 <!-- Floating Combined Total -->
@@ -296,8 +296,8 @@ footer .f-brand{color:#7E6230 !important;}
     <div class="bm-tagline">How To Build Your Own Passive Income Legacy</div>
     <div class="bm-desc">The second volume in the Verity Architecture series &mdash; the master blueprint for building and running a fleet of purpose-built portfolios. Nine real accounts, each engineered for a distinct job, all tracked in the open and updated monthly. Where <em>Financially Trapped</em> taught persistence, <em>The Portfolio Architecture</em> teaches structure: build, grow, protect, and leave a legacy.</div>
     <div class="bm-buy">
-      <a class="btn-hero btn-hero-gold" href="cart.html" data-buy-now="pa-ebook">Buy Ebook &mdash; $8.99</a>
-      <a class="btn-hero btn-hero-line" href="cart.html" data-add-to-cart="pa-bundle">Add Bundle to Cart &mdash; $22.99</a>
+      <a class='btn-hero btn-hero-gold' data-buy-now='pa-ebook' href='/cart'>Buy Ebook &mdash; $8.99</a>
+      <a class='btn-hero btn-hero-line' data-add-to-cart='pa-bundle' href='/cart'>Add Bundle to Cart &mdash; $22.99</a>
       <a class="btn-hero btn-hero-gold" href="https://www.amazon.ca/dp/1068015780" target="_blank" rel="noopener">Paperback &mdash; Amazon</a>
       <a class="btn-hero btn-hero-line" href="https://www.amazon.ca/dp/B0HFSZYJCC" target="_blank" rel="noopener">Amazon Kindle &mdash; CAD $5.99</a>
       <a class="btn-hero btn-hero-line" href="https://www.amazon.ca/dp/1068020008" target="_blank" rel="noopener">Hardcover &mdash; Amazon</a>
@@ -587,7 +587,18 @@ document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
 <span data-visit-hit="visit-pa" hidden></span>
 <script src="counters-config.js"></script>
 <script src="counters.js"></script>
-<script src="store-config.js"></script>
+<script src="store-config.js?v=20261209a"></script>
+<script>
+/* Products without a checkout link (paused or not launched) show "Coming Soon" instead of buy buttons. */
+(function(){var p=(window.VERITY_STORE_CONFIG||{}).products||{};
+document.querySelectorAll("[data-buy-now],[data-add-to-cart]").forEach(function(el){
+ var id=el.getAttribute("data-buy-now")||el.getAttribute("data-add-to-cart");
+ if(p[id]&&!p[id].checkoutUrl){
+  if(el.hasAttribute("data-add-to-cart")){el.remove();return;}
+  el.removeAttribute("data-buy-now");el.removeAttribute("href");el.textContent="Coming Soon";
+  el.style.opacity=".6";el.style.cursor="default";}});})();
+</script>
 <script src="store.js"></script>
+<script src="/nav.js" defer></script>
 </body>
 </html>

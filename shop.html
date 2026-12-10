@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Verity Architecture</title>
+<meta name="description" content="Buy direct from Verity Architecture: ebooks, interactive books, worksheets, Excel trackers and money tools for Canadians. Prices in CAD, instant download.">
+<link rel="canonical" href="https://verityarchitect.com/shop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop | Verity Architecture">
+<meta property="og:description" content="Ebooks, interactive books and Excel money tools for Canadians. Prices in CAD, instant download.">
+<meta property="og:url" content="https://verityarchitect.com/shop">
+<meta property="og:image" content="https://verityarchitect.com/paycheque-escape-kit-cover.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Georgia,"Times New Roman",serif;background:#12162C;color:#E8E2D2;line-height:1.6;min-height:100vh;
+ background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(201,168,76,.10),transparent 60%);}
+a{color:#C9A84C;text-decoration:none;}
+.vaHome{position:fixed;top:14px;left:14px;z-index:99;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;
+ background:rgba(18,22,44,.9);color:#C9A84C;font-size:14px;font-weight:bold;letter-spacing:.5px;border:1px solid #C9A84C;
+ border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.35);}
+.wrap{max-width:1080px;margin:0 auto;padding:4.5em 1.5em 3em;}
+.brand{font-family:Arial,sans-serif;font-size:.7em;letter-spacing:.3em;text-transform:uppercase;color:#C9A84C;text-align:center;margin-bottom:.5em;}
+h1{font-size:2.6em;color:#F4EEDF;text-align:center;line-height:1.1;margin-bottom:.15em;}
+.sub{text-align:center;font-style:italic;color:#bdb39c;font-size:1.1em;}
+.rule{width:70px;height:2px;background:#C9A84C;margin:1.4em auto;opacity:.7;}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:.6em 1.6em;font-family:Arial,sans-serif;font-size:.75em;
+ letter-spacing:.08em;text-transform:uppercase;color:#a9a08d;margin-bottom:2.4em;}
+.trust span::before{content:"\2713  ";color:#C9A84C;}
+/* featured */
+.feature{display:grid;grid-template-columns:1fr;gap:1.6em;background:rgba(20,26,50,.8);border:1px solid rgba(201,168,76,.45);
+ border-radius:12px;padding:1.6em;margin-bottom:3em;align-items:center;}
+@media(min-width:760px){.feature{grid-template-columns:300px 1fr;padding:2em 2.2em;}}
+.feature img{width:100%;max-width:300px;margin:0 auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.tag{display:inline-block;font-family:Arial,sans-serif;font-size:.66em;font-weight:bold;letter-spacing:.16em;text-transform:uppercase;
+ background:#C9A84C;color:#12162C;padding:.3em .7em;border-radius:3px;margin-bottom:.8em;}
+.feature h2{font-size:1.9em;color:#F4EEDF;line-height:1.15;margin-bottom:.3em;}
+.feature p{color:#cfc7b4;margin-bottom:1em;}
+.feature ul{list-style:none;margin-bottom:1.3em;}
+.feature li{color:#cfc7b4;padding-left:1.4em;position:relative;margin-bottom:.35em;font-size:.95em;}
+.feature li::before{content:"\25B8";position:absolute;left:0;color:#C9A84C;}
+.price{font-size:1.9em;color:#C9A84C;font-weight:bold;margin-right:.4em;}
+.price small{font-size:.45em;color:#a9a08d;font-family:Arial,sans-serif;letter-spacing:.1em;}
+.actions{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;}
+.btn{display:inline-block;text-align:center;padding:.8em 1.3em;border-radius:5px;font-family:Arial,sans-serif;font-weight:bold;
+ letter-spacing:.08em;text-transform:uppercase;font-size:.76em;background:#C9A84C;color:#12162C;border:1px solid #C9A84C;cursor:pointer;}
+.btn:hover{background:#d9b866;}
+.btn.line{background:transparent;color:#C9A84C;}
+.btn.line:hover{background:rgba(201,168,76,.12);}
+/* grid */
+h3.cat{font-family:Arial,sans-serif;font-size:.78em;letter-spacing:.22em;text-transform:uppercase;color:#C9A84C;
+ border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:.6em;margin:2.2em 0 1.2em;}
+.grid{display:grid;grid-template-columns:1fr;gap:1.1em;}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:940px){.grid{grid-template-columns:1fr 1fr 1fr;}}
+.card{background:rgba(20,26,50,.75);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:1.3em;display:flex;flex-direction:column;}
+.card .top{display:flex;gap:.9em;margin-bottom:.8em;}
+.card img{width:64px;height:auto;border-radius:3px;flex-shrink:0;align-self:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.4);}
+.card h4{color:#F4EEDF;font-size:1.02em;line-height:1.3;}
+.card .p{color:#C9A84C;font-weight:bold;margin-top:.25em;}
+.card p.b{color:#a9a08d;font-size:.88em;flex:1;margin-bottom:1em;}
+.card .actions .btn{flex:1;padding:.7em .8em;font-size:.7em;}
+.card a.more{font-family:Arial,sans-serif;font-size:.72em;letter-spacing:.06em;margin-top:.7em;display:inline-block;}
+.mcard{color:inherit;transition:border-color .15s,transform .15s;}
+.mcard:hover{border-color:#C9A84C;transform:translateY(-2px);}
+.mcard img{width:100%;height:auto;border-radius:6px;margin-bottom:.9em;box-shadow:none;}
+.mcard .p{margin:.2em 0 .9em;}
+.mcard .btn{align-self:flex-start;}
+.svc{background:rgba(20,26,50,.6);border:1px dashed rgba(201,168,76,.35);border-radius:10px;padding:1.3em 1.5em;color:#cfc7b4;}
+.fine{max-width:760px;margin:3em auto 0;text-align:center;color:#7f7a6c;font-size:.85em;}
+footer{text-align:center;padding:2.4em 1em 0;color:#7f7a6c;font-size:.85em;}
+</style>
+</head>
+<body>
+<a href="/" class="vaHome">&#8962; Home</a>
+<div class="wrap">
+  <div class="brand">Verity Architecture &middot; Buy Direct</div>
+  <h1>The Shop</h1>
+  <div class="sub">Books, worksheets and money tools for Canadian and US households building their way out.</div>
+  <div class="rule"></div>
+  <div class="trust"><span>Prices in CAD</span><span>Instant download</span><span>Secure checkout</span><span>Tax shown before you pay</span></div>
+
+  <!-- Featured: new product -->
+  <section class="feature">
+    <a href='/paycheque-escape-kit'><img src="paycheque-escape-kit-cover.jpg" alt="The Paycheque Escape Kit guide cover"></a>
+    <div>
+      <span class="tag">New</span>
+      <h2>The Paycheque Escape Kit</h2>
+      <p>A biweekly money plan for working Canadians. Know which pay covers each bill, compare debt payoff plans and watch your TFSA income and net worth grow.</p>
+      <ul>
+        <li>Excel workbook: 26-pay budget, debt avalanche vs. snowball, TFSA dividend tracker, net worth chart</li>
+        <li>14-page guide with a worked $28/hr overtime example</li>
+        <li>One-page payday checklist</li>
+      </ul>
+      <div class="actions">
+        <span class="price">$19 <small>CAD</small></span>
+        <a class="btn" href="#" data-buy-now="paycheque-escape-kit">Buy Now</a>
+        <a class='btn line' href='/paycheque-escape-kit'>See what's inside</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="catalog"></div>
+
+  <h3 class="cat" id="merch">The Antique Gold Collection &mdash; Merch</h3>
+  <p style="color:#a9a08d;font-size:.92em;margin:-.4em 0 1.2em;">Made on demand and shipped from Canada, the US or the EU. Checkout is on our secure merch store, which shows prices in your currency.</p>
+  <div class="grid merch">
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/discipline-today-freedom-tomorrow-hoodie" target="_blank" rel="noopener"><img src="shop-images/merch-discipline-hoodie.jpg" alt="Discipline Today, Freedom Tomorrow Hoodie" loading="lazy"><h4>Discipline Today, Freedom Tomorrow Hoodie</h4><div class="p">From $46 USD</div><span class="btn">Shop the Hoodie</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/design-your-freedom-tee" target="_blank" rel="noopener"><img src="shop-images/merch-design-freedom.jpg" alt="Design Your Freedom Tee" loading="lazy"><h4>Design Your Freedom Tee</h4><div class="p">From $26 USD</div><span class="btn">Shop the Tee</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/engineer-your-income-tee" target="_blank" rel="noopener"><img src="shop-images/merch-engineer-income.jpg" alt="Engineer Your Income Tee" loading="lazy"><h4>Engineer Your Income Tee</h4><div class="p">From $26 USD</div><span class="btn">Shop the Tee</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/building-wealth-protecting-legacy-tee" target="_blank" rel="noopener"><img src="shop-images/merch-building-wealth.jpg" alt="Building Wealth, Protecting Legacy Tee" loading="lazy"><h4>Building Wealth, Protecting Legacy Tee</h4><div class="p">From $26 USD</div><span class="btn">Shop the Tee</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/verity-crest-tumbler" target="_blank" rel="noopener"><img src="shop-images/merch-crest-tumbler.jpg" alt="Verity Crest Tumbler, 20 oz" loading="lazy"><h4>Verity Crest Tumbler, 20 oz</h4><div class="p">From $32 USD</div><span class="btn">Shop the Tumbler</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/verity-seal-discipline-mug" target="_blank" rel="noopener"><img src="shop-images/merch-seal-mug.jpg" alt="Verity Seal &amp; Discipline Mug" loading="lazy"><h4>Verity Seal &amp; Discipline Mug</h4><div class="p">From $18 USD</div><span class="btn">Shop the Mug</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/build-what-outlasts-you-mug" target="_blank" rel="noopener"><img src="shop-images/merch-outlasts-mug.jpg" alt="Build What Outlasts You Mug" loading="lazy"><h4>Build What Outlasts You Mug</h4><div class="p">From $18 USD</div><span class="btn">Shop the Mug</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/products/discipline-today-spotlight-poster" target="_blank" rel="noopener"><img src="shop-images/merch-spotlight-poster.jpg" alt="Discipline Today Spotlight Poster" loading="lazy"><h4>Discipline Today Spotlight Poster</h4><div class="p">From $22 USD</div><span class="btn">Shop the Poster</span></a>
+    <a class="card mcard" href="https://verityarchitecture-shop.fourthwall.com/collections/all" target="_blank" rel="noopener" style="justify-content:center;text-align:center;"><h4 style="font-size:1.2em;">See all 12 pieces &rarr;</h4><p class="b" style="flex:0;margin-top:.5em;">More tees, the crest hoodie and the black crest mug.</p></a>
+  </div>
+
+  <h3 class="cat">For Authors</h3>
+  <div class="svc">Sponsored book features start at $7. See the packages, the editorial policy and how to submit on the <a href='/book-promotions'>Book Promotions</a> page.</div>
+
+  <p class="fine">Digital goods are delivered by email right after payment. Nothing sold here is financial advice. See the <a href='/store-policies'>Store Policies</a> for refunds and delivery. Questions? <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a></p>
+  <footer>&copy; 2026 Verity Architecture &middot; by Corvus Verity &middot; <a href="/">Home</a> &middot; <a href='/cart'>Cart</a></footer>
+</div>
+
+<script src="store-config.js?v=20261209a"></script>
+<script>
+/* Builds the catalog from store-config.js so prices and names stay in one place. */
+(function(){
+  var P=(window.VERITY_STORE_CONFIG||{}).products||{};
+  var groups=[
+    {title:"Financially Trapped — Book One", page:"financially-trapped-hub.html", ids:["ft-bundle","ft-interactive","ft-ebook","ft-worksheets"]},
+    {title:"The Portfolio Architecture — Book Two", page:"portfolio-architect.html", ids:["pa-bundle","pa-interactive","pa-toolkit","pa-ebook"]},
+    {title:"Money Tools — Spreadsheets & Printables", page:"", ids:["overtime-budget","503020-budget","sinking-funds","rental-tracker","planner-2027","debt-savings-printables"]},
+    {title:"New for 2027: US Planners & Spreadsheets", page:"", ids:["us-paycheck-and-overtime-budget-spreadsheet", "reseller-and-etsy-seller-bookkeeping-spreadsheet", "wedding-planner-spreadsheet-and-bridal-binder", "2027-budget-planner-bundle-printable-digital", "2027-us-money-planner", "family-emergency-and-legacy-binder-us-and-canada", "hsa-receipt-vault-and-reimbursement-tracker"]},
+    {title:"More Canadian Money Tools", page:"", ids:["canadian-mortgage-renewal-switch-planner", "canadian-contractor-tax-job-profit-kit", "ontario-first-home-closing-planner", "canadian-family-emergency-legacy-binder", "ontario-landlord-turnover-repairs-kit", "canadian-renovation-quote-change-order-planner", "canadian-medical-expenses-reimbursement-tracker", "ontario-vehicle-deal-ownership-cost-calculator", "canadian-parental-leave-return-to-work-planner", "canadian-resp-grant-catch-up-planner"]},
+    {title:"Best Value", page:"", ids:["architects-bundle"]}
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var html="";
+  groups.forEach(function(g){
+    var cards=g.ids.filter(function(id){return P[id];}).map(function(id){
+      var p=P[id];
+      return '<div class="card"><div class="top"><img src="'+esc(p.image)+'" alt=""><div><h4>'+esc(p.name)+'</h4>'
+        +'<div class="p">$'+Number(p.price).toFixed(2)+' CAD</div></div></div>'
+        +'<p class="b">'+esc(p.blurb)+'</p>'
+        +(p.shopUrl?'<div class="actions"><a class="btn" href="'+esc(p.shopUrl)+'" target="_blank" rel="noopener">Buy Now</a></div>'
+          :'<div class="actions"><a class="btn" href="#" data-buy-now="'+id+'">Buy Now</a>'
+        +'<a class="btn line" href="#" data-add-to-cart="'+id+'">Add to Cart</a></div>')
+        +(g.page?'<a class="more" href="'+g.page+'">Details &rarr;</a>':'')+'</div>';
+    }).join("");
+    if(cards){html+='<h3 class="cat">'+g.title+'</h3><div class="grid">'+cards+'</div>';}
+  });
+  document.getElementById("catalog").innerHTML=html;
+})();
+</script>
+<script>
+/* Until the kit's checkout link is added in store-config.js, show "Coming soon" instead of buy buttons. */
+(function(){var p=(window.VERITY_STORE_CONFIG||{}).products||{};
+document.querySelectorAll('[data-buy-now],[data-add-to-cart]').forEach(function(el){
+ var id=el.getAttribute('data-buy-now')||el.getAttribute('data-add-to-cart');
+ if(p[id]&&!p[id].checkoutUrl){
+  if(el.hasAttribute('data-add-to-cart')){el.remove();return;}
+  el.removeAttribute('data-buy-now');el.removeAttribute('href');el.textContent='Coming Soon';
+  el.style.opacity='.6';el.style.cursor='default';}});})();
+</script>
+<script src="store.js"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
