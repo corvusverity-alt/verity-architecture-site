@@ -14,22 +14,22 @@
 ============================================================================= */
 
 window.WS_VIDEOS = {
-  "1":  "4-JwAwhiJq0",
-  "2":  "c_QkjQTUT8Q",
-  "3":  "LUG1Hjs_vrI",
-  "4":  "TW_naAAf-KU",
-  "5":  "ZgaCIdcUZLk",
-  "6":  "M5qI8RUQ6cg",
-  "7":  "bF8Y6ESD4lA",
-  "8":  "e3Tn5CnZ88k",
-  "9":  "R4OVVOgCVmk",
-  "10": "mSip8etHhpo",
-  "11": "",
-  "12": "",
-  "13": "",
-  "14": "",
-  "15": "",
-  "16": ""
+  "1":  "P__YH7OOGSk",
+  "2":  "HqIl9_xp87A",
+  "3":  "m4RCWLcEu3Y",
+  "4":  "3KwMpFXpTa0",
+  "5":  "mCvkBvieXXA",
+  "6":  "_IkTCUhGfuE",
+  "7":  "AO1mShWqElg",
+  "8":  "fICMFCdRKSs",
+  "9":  "2-_2KO7Cp8k",
+  "10": "Xn9pVsldTw0",
+  "11": "oxCVpX36IGs",
+  "12": "5SgpqTGBCYg",
+  "13": "S6nu03e3FLU",
+  "14": "U4b3gMN1U1Y",
+  "15": "_Bn7FFLDn8E",
+  "16": "mn4NP90Kk5o"
 };
 
 window.WS_VIDEO_TITLES = {

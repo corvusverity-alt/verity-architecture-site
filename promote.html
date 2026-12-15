@@ -28,7 +28,10 @@
       {"@type": "Offer", "name": "Spotlight", "price": "7", "priceCurrency": "CAD", "url": "https://verityarchitect.com/submit-book?package=spotlight"},
       {"@type": "Offer", "name": "Featured", "price": "12", "priceCurrency": "CAD", "url": "https://verityarchitect.com/submit-book?package=featured"},
       {"@type": "Offer", "name": "Premium", "price": "20", "priceCurrency": "CAD", "url": "https://verityarchitect.com/submit-book?package=premium"},
-      {"@type": "Offer", "name": "Extended Launch (includes a home page spot)", "price": "32", "priceCurrency": "CAD", "url": "https://verityarchitect.com/submit-book?package=extended"}
+      {"@type": "Offer", "name": "Extended Launch (includes a home page spot)", "price": "32", "priceCurrency": "CAD", "url": "https://verityarchitect.com/submit-book?package=extended"},
+      {"@type": "Offer", "name": "Promo Stack: Series Stack (3 Spotlights, 3 books by the same author)", "price": "18", "priceCurrency": "CAD", "url": "https://verityarchitect.com/promote.html"},
+      {"@type": "Offer", "name": "Promo Stack: Double Feature (2 Featured, 2 books by the same author)", "price": "20", "priceCurrency": "CAD", "url": "https://verityarchitect.com/promote.html"},
+      {"@type": "Offer", "name": "Promo Stack: Launch + Reminder (Premium at launch + Spotlight about 30 days later)", "price": "24", "priceCurrency": "CAD", "url": "https://verityarchitect.com/promote.html"}
     ]
   }
 }
@@ -46,7 +49,6 @@
     <a href='/search'>Search</a>
     <a href='/faq-authors'>Author FAQ</a>
     <a href='/genres'>Genres</a>
-    <a href='/tips/'>Author Tips</a>
   </div>
   <div class="navbtns"><button class="nbtn" onclick="if(history.length>1){history.back()}else{location.href='book-promotions.html'}">&larr; Back</button><a class="nbtn" href="/">Home</a></div>
 </div>
@@ -62,8 +64,16 @@
   <div class="card feat"><span class="tag">Best Value</span><h3>Premium</h3><div class="price">$20 <small>CAD</small></div><ul><li>Everything in Featured</li><li>1 original social graphic</li><li>1 post on Verity Architecture socials</li><li>Graphic is yours to reuse</li><li>Published within 7 business days</li></ul><a class='btn btn-gold' href='/submit-book?package=premium'>Choose Premium</a></div>
   <div class="card"><span class="tag">Launch</span><h3>Extended Launch</h3><div class="price">$32 <small>CAD</small></div><ul><li>Longer sponsored feature</li><li>Short written author Q&amp;A</li><li>3 social graphics</li><li>2 posts on Verity Architecture socials</li><li>Includes a home page spot on VerityArchitect.com</li><li>Published within 10 business days</li></ul><a class='btn btn-gold' href='/submit-book?package=extended'>Choose Extended</a></div>
 </div>
+<h2 style="text-align:center;margin-top:2.2em">Promo Stacks</h2>
+<p class="sub" style="margin-bottom:1.5em">Bundle features and save. Same labelled features as above, priced together.</p>
+<div class="grid">
+  <div class="card"><span class="tag">Series &middot; 3 books</span><h3>Series Stack</h3><div class="price">$18 <small>CAD</small></div><ul><li>3 Spotlight features</li><li>3 different books by the same author</li><li>Published together or spaced out &mdash; your choice</li><li>1 wording revision per feature</li><li>Save $3 vs buying separately ($21)</li></ul><a class='btn btn-gold' href='mailto:Support@VerityArchitect.com?subject=Promo%20Stack%3A%20Series%20Stack%20(%2418)'>Book by Email</a></div>
+  <div class="card"><span class="tag">2 books</span><h3>Double Feature</h3><div class="price">$20 <small>CAD</small></div><ul><li>2 Featured features</li><li>2 different books by the same author</li><li>Dedicated book page for each</li><li>Up to 2 retailer links each</li><li>Save $4 vs buying separately ($24)</li></ul><a class='btn btn-gold' href='mailto:Support@VerityArchitect.com?subject=Promo%20Stack%3A%20Double%20Feature%20(%2420)'>Book by Email</a></div>
+  <div class="card feat"><span class="tag">Launch &middot; 1 book</span><h3>Launch + Reminder</h3><div class="price">$24 <small>CAD</small></div><ul><li>Premium feature at launch (graphic + 1 social post)</li><li>A Spotlight reminder about 30 days later</li><li>Same book, two moments to be seen</li><li>Save $3 vs buying separately ($27)</li></ul><a class='btn btn-gold' href='mailto:Support@VerityArchitect.com?subject=Promo%20Stack%3A%20Launch%20%2B%20Reminder%20(%2424)'>Book by Email</a></div>
+</div>
+<p style="text-align:center;font-size:.85em;color:#aaa;margin-top:1em">Email us your book titles and preferred dates; we'll reply with a secure payment link within 1 business day. Every feature in a stack is labelled <span class="sponsored">Sponsored</span>.</p>
 <div class="card" style="margin-top:1.4em"><span class="tag">Free &middot; Author to Author</span><h3>Feature Swap</h3><p style="font-size:.9em;margin-top:.5em">We publish a sponsored-style feature of your book; you publish a feature of a Verity Architecture title on your own site, newsletter or socials. Both features are marked as an exchange. This is a promotion swap only &mdash; we never trade Amazon, Goodreads or other retailer reviews.</p><div><a class='btn btn-line' href='/submit-book?package=swap'>Request a Feature Swap</a></div></div>
-<div class="notice"><b>Please note:</b> every paid feature is marked <span class="sponsored">Sponsored Book Feature &mdash; Paid Promotion</span>. Features are promotional copy based on the materials you supply, not independent reviews. We don't guarantee traffic, rankings, reviews or sales. Prices are before any applicable tax. See our <a href='/promotion-policy' style='color:#C9A84C'>policy &amp; refunds</a>. Questions? Read the <a href='/faq-authors' style='color:#C9A84C'>Author FAQ</a>.</div>
+<div class="notice"><b>Please note:</b> every paid feature is marked <span class="sponsored">Sponsored Book Feature &mdash; Paid Promotion</span>. Features are promotional copy based on the materials you supply, not independent reviews. We don't guarantee traffic, rankings, reviews or sales. Prices are before any applicable tax. See our <a href='/promotion-policy#booking-rules' style='color:#C9A84C'>booking rules</a> and <a href='/promotion-policy' style='color:#C9A84C'>policy &amp; refunds</a>. Questions? Read the <a href='/faq-authors' style='color:#C9A84C'>Author FAQ</a>.</div>
 </main>
 <footer>Book Promotions by Verity Architecture &middot; <a href='/promotion-policy'>Editorial &amp; Sponsored Content Policy</a> &middot; <a href="mailto:Support@VerityArchitect.com">Support@VerityArchitect.com</a><br>&copy; <span id="yr"></span> Verity Architecture. Paid features are advertising and never guarantee reviews, rankings or sales.</footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
