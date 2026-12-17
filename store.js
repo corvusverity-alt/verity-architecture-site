@@ -285,7 +285,7 @@
 
   function checkout() {
     if (count() === 0) { return; }
-    var provider = CFG.provider || "lemonsqueezy";
+    var provider = CFG.provider || "hosted";
 
     if (!anyCheckoutConfigured()) {
       alert("Checkout isn't connected yet.\n\nAdd your hosted checkout links to store-config.js (see the go-live checklist) and this button will take real payments.");
@@ -313,7 +313,7 @@
       return;
     }
 
-    // Lemon Squeezy (one product per checkout): the FT products are tiers, so a
+    // Hosted checkout (one product per checkout): the FT products are tiers, so a
     // multi-item cart is rare. Guide the buyer rather than charging twice.
     var names = list.map(function (x) { return "• " + x.product.name; }).join("\n");
     var msg = "Your cart has more than one separate product:\n\n" + names
@@ -360,7 +360,33 @@
   }
 
   /* ---------- declarative wiring ---------- */
+  /* Products with a shopUrl (Shopify) skip the site cart: their Buy / Add to
+     Cart buttons become plain links to the product's Shopify page. When a card
+     has both buttons for the same product, the first one is kept. */
+  function wireShopLinks() {
+    document.querySelectorAll("[data-buy-now],[data-add-to-cart]").forEach(function (el) {
+      if (!el.parentNode) { return; }
+      var id = el.getAttribute("data-buy-now") || el.getAttribute("data-add-to-cart");
+      var p = P[id];
+      if (!p || !p.shopUrl) { return; }
+      // remove later buttons for the same product in the same container
+      Array.prototype.slice.call(el.parentNode.children).forEach(function (x) {
+        if (x !== el && (x.getAttribute("data-buy-now") === id || x.getAttribute("data-add-to-cart") === id)) {
+          el.parentNode.removeChild(x);
+        }
+      });
+      if (el.hasAttribute("data-add-to-cart")) {
+        el.textContent = el.textContent.replace(/Add to Cart/, "Buy Now").replace(/Add (.+?) to Cart/, "Buy $1");
+      }
+      el.removeAttribute("data-buy-now"); el.removeAttribute("data-add-to-cart");
+      el.__vcWired = true;
+      el.setAttribute("href", p.shopUrl);
+      el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener");
+    });
+  }
+
   function wirePageButtons() {
+    wireShopLinks();
     document.querySelectorAll("[data-add-to-cart]").forEach(function (el) {
       if (el.__vcWired) { return; } el.__vcWired = true;
       el.addEventListener("click", function (e) {

@@ -7,13 +7,12 @@
    real payments. Until then the cart works normally and checkout shows a
    friendly "not connected yet" notice instead of charging anyone.
 
-   RECOMMENDED PROVIDER: a merchant-of-record (Lemon Squeezy or Gumroad).
-   They process the card (PCI-safe), collect & remit sales tax for you, AND
-   host the secure file download + license key — so you never store secrets,
-   card data, or files on this static site.
-       • provider:"lemonsqueezy" — lowest fees, one product per checkout.
-       • provider:"gumroad"      — true multi-item cart, slightly higher fees.
-       • provider:"manual"       — checkout button just links out (e.g. PayPal).
+   WHERE PEOPLE PAY (Dec 2026):
+       • Books, kits, spreadsheets: shopUrl + checkoutUrl = the product's page
+         on shop.verityarchitect.com (Shopify). Buy buttons go straight there;
+         Shopify takes payment, shows tax and delivers the download.
+       • Book Promotions + Promo Stacks: checkoutUrl = a hosted payment link.
+       • provider:"hosted" = one product per checkout.
 ============================================================================= */
 
 window.VERITY_STORE_CONFIG = {
@@ -21,7 +20,7 @@ window.VERITY_STORE_CONFIG = {
   /* ---- Store-wide settings ------------------------------------------------ */
   currency:       "CAD",
   currencySymbol: "$",
-  provider:       "lemonsqueezy",              // "lemonsqueezy" | "gumroad" | "manual"
+  provider:       "hosted",                    // one product per hosted checkout: digital products -> Shopify product page (shopUrl), promos -> payment link
   taxNote:        "Applicable sales tax is calculated and shown on the secure checkout page before you pay.",
   refundNote:     "Digital goods are delivered instantly. Refund terms are shown before payment — see the Store Policies.",
   policiesUrl:    "store-policies.html",
@@ -41,7 +40,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "All 16 chapter worksheets (HTML) + Excel worksheet workbook.",
       price:       4.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/dedb8d1d-afec-4ea8-a505-c57928440b3e"
+      shopUrl:     "https://shop.verityarchitect.com/products/financially-trapped-worksheet-pack-interactive-edition",
+      checkoutUrl: "https://shop.verityarchitect.com/products/financially-trapped-worksheet-pack-interactive-edition"
     },
 
     "ft-bundle": {
@@ -49,7 +49,7 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Ebook (EPUB) + interactive HTML + Excel workbook + 3 portfolio trackers.",
       price:       18.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — restore: */ pausedUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/e313ccad-95d1-405a-b68b-1535e9ac4655"
+      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/book-one-bundle-financially-trapped-complete"
     },
 
     "ft-ebook": {
@@ -57,7 +57,7 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "EPUB format. Delivered instantly.",
       price:       8.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — restore: */ pausedUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/276ccd7f-1826-4e5d-a31b-53b0397029fa"
+      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/financially-trapped-ebook-epub"
     },
 
     "ft-interactive": {
@@ -65,7 +65,7 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "The complete book, fillable right in your browser. Works offline, no account.",
       price:       14.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — restore: */ pausedUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/c99eb2c0-3539-4bdd-b430-7f3473ddb6d2"
+      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/financially-trapped-interactive-book-fillable-html"
     },
 
     /* ---- The Portfolio Architecture — Book Two ---- */
@@ -74,7 +74,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "EPUB format. Delivered instantly.",
       price:       8.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/9859f5c1-6f38-4588-a633-4e6eb765a47f"
+      shopUrl:     "https://shop.verityarchitect.com/products/the-portfolio-architecture-ebook-epub",
+      checkoutUrl: "https://shop.verityarchitect.com/products/the-portfolio-architecture-ebook-epub"
     },
 
     "pa-toolkit": {
@@ -82,7 +83,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "10 fillable Word worksheets + 10 Excel portfolio trackers + how-to guide.",
       price:       9.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/59ede789-70c0-4ef6-9566-a3e058cdf868"
+      shopUrl:     "https://shop.verityarchitect.com/products/the-portfolio-architecture-worksheet-tracker-toolkit",
+      checkoutUrl: "https://shop.verityarchitect.com/products/the-portfolio-architecture-worksheet-tracker-toolkit"
     },
 
     "pa-interactive": {
@@ -90,7 +92,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "The whole book, fillable in your browser. Autosave, backup, print. Works offline.",
       price:       14.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/b75bff91-c35c-454f-9ebf-12ecac80cd95"
+      shopUrl:     "https://shop.verityarchitect.com/products/the-portfolio-architecture-interactive-book-fillable-html",
+      checkoutUrl: "https://shop.verityarchitect.com/products/the-portfolio-architecture-interactive-book-fillable-html"
     },
 
     "pa-bundle": {
@@ -98,7 +101,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Ebook (EPUB) + interactive fillable book + Worksheet & Tracker Toolkit.",
       price:       22.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/6f897b89-45a0-4ec3-9c61-518b7eb4609a"
+      shopUrl:     "https://shop.verityarchitect.com/products/the-portfolio-architecture-complete-bundle",
+      checkoutUrl: "https://shop.verityarchitect.com/products/the-portfolio-architecture-complete-bundle"
     },
 
     "architects-bundle": {
@@ -106,7 +110,7 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Both ebooks, both interactive books, all worksheets and every portfolio tracker.",
       price:       29.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — restore: */ pausedUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/ad970bd0-f490-45a3-b0c1-02020e8ad7c5"
+      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/full-architects-bundle-both-books-everything"
     }
 ,
 
@@ -116,7 +120,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Excel workbook (26-pay budget, debt planner, TFSA dividend & net worth trackers) + 14-page guide + quick-start checklist.",
       price:       19.00,
       image:       "paycheque-escape-kit-cover.jpg",
-      checkoutUrl: "https://verityarchitect.lemonsqueezy.com/checkout/buy/0f50e595-4f9c-4986-9298-12e8b0c3661d"
+      shopUrl:     "https://shop.verityarchitect.com/products/the-paycheque-escape-kit",
+      checkoutUrl: "https://shop.verityarchitect.com/products/the-paycheque-escape-kit"
     },
 
     /* ---- New money tools (Dec 2026) ---- */
@@ -125,7 +130,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Budget on base pay, then split every overtime cheque across debt, sinking funds, TFSA and fun. Excel + Google Sheets.",
       price:       12.00,
       image:       "shop-assets/shopify/overtime-budget/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/overtime-shift-work-budget-spreadsheet"
+      shopUrl:     "https://shop.verityarchitect.com/products/overtime-shift-work-budget-spreadsheet",
+      checkoutUrl: "https://shop.verityarchitect.com/products/overtime-shift-work-budget-spreadsheet"
     },
 
     "503020-budget": {
@@ -133,7 +139,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Needs, wants and savings checked every month, with Canadian TFSA/RRSP/FHSA savings lines. Excel + Google Sheets.",
       price:       12.00,
       image:       "shop-assets/shopify/503020-budget/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/50-30-20-canadian-budget-spreadsheet"
+      shopUrl:     "https://shop.verityarchitect.com/products/50-30-20-canadian-budget-spreadsheet",
+      checkoutUrl: "https://shop.verityarchitect.com/products/50-30-20-canadian-budget-spreadsheet"
     },
 
     "sinking-funds": {
@@ -141,7 +148,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Plan for car repairs, gifts, insurance and other big bills so they never ambush your budget. Excel + Google Sheets.",
       price:       12.00,
       image:       "shop-assets/shopify/sinking-funds/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/sinking-funds-tracker-spreadsheet"
+      shopUrl:     "https://shop.verityarchitect.com/products/sinking-funds-tracker-spreadsheet",
+      checkoutUrl: "https://shop.verityarchitect.com/products/sinking-funds-tracker-spreadsheet"
     },
 
     "rental-tracker": {
@@ -149,7 +157,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Rental income and expenses organised to line up with CRA form T776, ready for tax time. Excel + Google Sheets.",
       price:       24.00,
       image:       "shop-assets/shopify/rental-tracker/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/canadian-rental-property-tracker-t776"
+      shopUrl:     "https://shop.verityarchitect.com/products/canadian-rental-property-tracker-t776",
+      checkoutUrl: "https://shop.verityarchitect.com/products/canadian-rental-property-tracker-t776"
     },
 
     "planner-2027": {
@@ -157,7 +166,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Dated 2027 money planner with Canadian money dates built in. Printable PDF + digital version.",
       price:       19.00,
       image:       "shop-assets/shopify/planner-2027/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/2027-canadian-money-planner-printable-digital"
+      shopUrl:     "https://shop.verityarchitect.com/products/2027-canadian-money-planner-printable-digital",
+      checkoutUrl: "https://shop.verityarchitect.com/products/2027-canadian-money-planner-printable-digital"
     },
 
     "debt-savings-printables": {
@@ -165,7 +175,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Colour-in debt payoff and savings challenge trackers. Printable PDF.",
       price:       7.00,
       image:       "shop-assets/shopify/debt-savings-printables/1-cover.jpg",
-      checkoutUrl: "https://verityarchitecture-shop.fourthwall.com/products/debt-payoff-savings-challenge-printables"
+      shopUrl:     "https://shop.verityarchitect.com/products/debt-payoff-savings-challenge-printables",
+      checkoutUrl: "https://shop.verityarchitect.com/products/debt-payoff-savings-challenge-printables"
     },
 
 
