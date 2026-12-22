@@ -49,7 +49,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Ebook (EPUB) + interactive HTML + Excel workbook + 3 portfolio trackers.",
       price:       18.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/book-one-bundle-financially-trapped-complete"
+      shopUrl:     "https://shop.verityarchitect.com/products/book-one-bundle-financially-trapped-complete",
+      checkoutUrl: "https://shop.verityarchitect.com/products/book-one-bundle-financially-trapped-complete"   /* Restored Dec 22 2026 after KDP Select ended. To pause again: set checkoutUrl to "" and remove shopUrl. */
     },
 
     "ft-ebook": {
@@ -57,7 +58,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "EPUB format. Delivered instantly.",
       price:       8.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/financially-trapped-ebook-epub"
+      shopUrl:     "https://shop.verityarchitect.com/products/financially-trapped-ebook-epub",
+      checkoutUrl: "https://shop.verityarchitect.com/products/financially-trapped-ebook-epub"   /* Restored Dec 22 2026 after KDP Select ended. To pause again: set checkoutUrl to "" and remove shopUrl. */
     },
 
     "ft-interactive": {
@@ -65,7 +67,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "The complete book, fillable right in your browser. Works offline, no account.",
       price:       14.99,
       image:       "ft-cover-2026.jpg?v=20261205",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/financially-trapped-interactive-book-fillable-html"
+      shopUrl:     "https://shop.verityarchitect.com/products/financially-trapped-interactive-book-fillable-html",
+      checkoutUrl: "https://shop.verityarchitect.com/products/financially-trapped-interactive-book-fillable-html"   /* Restored Dec 22 2026 after KDP Select ended. To pause again: set checkoutUrl to "" and remove shopUrl. */
     },
 
     /* ---- The Portfolio Architecture — Book Two ---- */
@@ -110,7 +113,8 @@ window.VERITY_STORE_CONFIG = {
       blurb:       "Both ebooks, both interactive books, all worksheets and every portfolio tracker.",
       price:       29.99,
       image:       "pa-cover-2026.jpg",
-      checkoutUrl: "",   /* PAUSED for KDP Select until Dec 22 2026 — to restore: set the Shopify product Active, then set shopUrl AND checkoutUrl to: */ pausedUrl: "https://shop.verityarchitect.com/products/full-architects-bundle-both-books-everything"
+      shopUrl:     "https://shop.verityarchitect.com/products/full-architects-bundle-both-books-everything",
+      checkoutUrl: "https://shop.verityarchitect.com/products/full-architects-bundle-both-books-everything"   /* Restored Dec 22 2026 after KDP Select ended. To pause again: set checkoutUrl to "" and remove shopUrl. */
     }
 ,
 
