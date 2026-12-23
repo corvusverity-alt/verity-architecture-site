@@ -445,7 +445,7 @@ new Chart(document.getElementById("chartDeposits"),{type:"bar",data:{labels:FT.m
 new Chart(document.getElementById("chartValue"),{type:"line",data:{labels:FT.months,datasets:[{label:"Value (CAD)",data:vals,borderColor:DARK,backgroundColor:"rgba(201,168,76,0.22)",fill:true,tension:0.3,pointBackgroundColor:GOLD,pointBorderColor:DARK,pointRadius:5,spanGaps:true}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:mtp}}},scales:{y:{beginAtZero:true,ticks:mt,grid:go},x:{grid:{display:false}}}}});
 new Chart(document.getElementById("chartDividends"),{type:"line",data:{labels:FT.months,datasets:[{label:"Dividends (CAD)",data:divs,borderColor:GOLDDIM,backgroundColor:"rgba(201,168,76,0.1)",fill:true,tension:0.38,pointRadius:4,pointBackgroundColor:GOLD,pointBorderColor:GOLDDIM,spanGaps:true}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:mtp}}},scales:{y:{beginAtZero:true,ticks:mt,grid:go},x:{grid:{display:false}}}}});
 </script>
-<script src="store-config.js?v=20261217a"></script>
+<script src="store-config.js?v=20261222a"></script>
 <script>
 /* Products without a checkout link (paused or not launched) show "Coming Soon" instead of buy buttons. */
 (function(){var p=(window.VERITY_STORE_CONFIG||{}).products||{};
