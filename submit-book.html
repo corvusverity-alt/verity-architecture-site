@@ -25,7 +25,8 @@
 <h1>Submit Your Book</h1>
 <div class="rule"></div>
 <p class="sub">Tell us about your book. You'll pay after submitting &mdash; nothing is charged yet.</p>
-<form id="pf">
+<form id="pf" name="book-submission" method="POST" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data">
+  <input type="hidden" name="form-name" value="book-submission">
   <label>Package</label>
   <select name="package" required>
     <option value="spotlight">Spotlight — CA$7</option><option value="featured">Featured — CA$12</option>
@@ -57,26 +58,19 @@
 <script src="store-config.js?v=20261222a"></script>
 <script>
 (function(){
-var SB="https://xbfniastpofnowhdiayc.supabase.co", KEY="sb_publishable_qVKIvuz_1yCqLBj6yCxFag_kA4gag99";
+/* Submissions go to Netlify Forms (Supabase removed Dec 2026) */
 var CHECKOUT={spotlight:"promo-spotlight",featured:"promo-featured",premium:"promo-premium",extended:"promo-extended"};
 var f=document.getElementById('pf'), m=document.getElementById('msg');
 var q=new URLSearchParams(location.search).get('package'); if(q&&f.package.querySelector('option[value="'+q+'"]')) f.package.value=q;
-function hdr(ct){var h={apikey:KEY,Authorization:"Bearer "+KEY};if(ct)h["Content-Type"]=ct;return h;}
 f.addEventListener('submit',async function(e){
   e.preventDefault(); if(f.website.value) return; /* honeypot */
   var b=f.querySelector('button'); b.disabled=true; m.style.color="#C9A84C"; m.textContent="Sending…";
   try{
-    var cover=f.cover.files[0], path=null;
-    if(cover){
-      if(cover.size>8e6) throw new Error("Cover image must be under 8 MB.");
-      path=Date.now()+"-"+cover.name.replace(/[^a-z0-9.\-_]/gi,"_");
-      var up=await fetch(SB+"/storage/v1/object/promo-uploads/"+path,{method:"POST",headers:hdr(cover.type||"application/octet-stream"),body:cover});
-      if(!up.ok) throw new Error("Cover upload failed.");
-    }
-    var row={package:f.package.value,author_name:f.author_name.value,email:f.email.value,book_title:f.book_title.value,genre:f.genre.value,
-      pub_date:f.pub_date.value||null,retail_url:f.retail_url.value,synopsis:f.synopsis.value,author_bio:f.author_bio.value,
-      qa_answers:f.qa_answers.value,swap_link:f.swap_link.value,cover_path:path,rights_confirmed:f.rights.checked};
-    var r=await fetch(SB+"/rest/v1/promo_submissions",{method:"POST",headers:Object.assign(hdr("application/json"),{Prefer:"return=minimal"}),body:JSON.stringify(row)});
+    var cover=f.cover.files[0];
+    if(cover&&cover.size>8e6) throw new Error("Cover image must be under 8 MB.");
+    var fd=new FormData(f); fd.set("form-name","book-submission");
+    var row={package:f.package.value};
+    var r=await fetch("/",{method:"POST",body:fd});
     if(!r.ok) throw new Error("Submission failed ("+r.status+").");
     f.style.display="none";
     var p=(window.VERITY_STORE_CONFIG||{}).products||{}, id=CHECKOUT[row.package], url=id&&p[id]&&p[id].checkoutUrl;
