@@ -207,6 +207,8 @@ section{padding-top:2.6em;}
   border-bottom:1px solid rgba(168,136,74,0.25);padding:1.6em 2em;}
 .video-row .vr-title{font-family:Georgia,serif;font-size:0.66em;font-weight:bold;letter-spacing:0.22em;
   text-transform:uppercase;color:var(--brass-dim);text-align:center;margin-bottom:1.1em;}
+.vs-demo-link{text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s;}
+.vs-demo-link:hover{box-shadow:0 0 18px rgba(201,168,76,0.25);}
 .video-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1em;max-width:1000px;margin:0 auto;}
 .video-slot{background:linear-gradient(135deg,#08293b 0%,#0c3147 100%);border:1px solid rgba(168,136,74,0.22);
   border-radius:6px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -313,10 +315,10 @@ footer .f-brand{color:#7E6230 !important;}
 <div class="video-row">
   <div class="vr-title">From the Book &mdash; Trailers, Walkthroughs &amp; Portfolio Showcase</div>
   <div class="video-slots">
-    <div class="video-slot"><div class="coming-pill">Coming Soon</div><div class="vs-icon">&#9654;</div><div class="vs-label">Book Trailer</div><div class="vs-sublabel">Animated Cinematic</div></div>
-    <div class="video-slot"><div class="coming-pill">Coming Soon</div><div class="vs-icon">&#9654;</div><div class="vs-label">The Fleet Strategy</div><div class="vs-sublabel">Nine Portfolios, One System</div></div>
-    <div class="video-slot"><div class="coming-pill">Coming Soon</div><div class="vs-icon">&#9654;</div><div class="vs-label">Proof of Concept</div><div class="vs-sublabel">The System at Work</div></div>
-    <div class="video-slot"><div class="coming-pill">Coming Soon</div><div class="vs-icon">&#9783;</div><div class="vs-label">Portfolio Trackers</div><div class="vs-sublabel">Excel Showcase</div></div>
+    <a class='video-slot vs-demo-link' href='/pa-book-trailer'><div class="coming-pill" style="background:#08293b;color:#d9b676;border-color:#d9b676;">WATCH</div><div class="vs-icon">&#9654;</div><div class="vs-label">Book Trailer</div><div class="vs-sublabel">Animated Cinematic &mdash; View Now &rarr;</div></a>
+    <a class='video-slot vs-demo-link' href='/pa-fleet-strategy'><div class="coming-pill" style="background:#08293b;color:#d9b676;border-color:#d9b676;">WATCH</div><div class="vs-icon">&#9654;</div><div class="vs-label">The Fleet Strategy</div><div class="vs-sublabel">Nine Portfolios, One System &rarr;</div></a>
+    <a class='video-slot vs-demo-link' href='/pa-proof-of-concept'><div class="coming-pill" style="background:#08293b;color:#d9b676;border-color:#d9b676;">WATCH</div><div class="vs-icon">&#9654;</div><div class="vs-label">Proof of Concept</div><div class="vs-sublabel">The System at Work &rarr;</div></a>
+    <a class='video-slot vs-demo-link' href='/pa-excel-demo'><div class="coming-pill" style="background:#08293b;color:#d9b676;border-color:#d9b676;">LIVE DEMO</div><div class="vs-icon">&#9783;</div><div class="vs-label">Portfolio Trackers</div><div class="vs-sublabel">Excel Showcase &mdash; View Demo &rarr;</div></a>
   </div>
 </div>
 
